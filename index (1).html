@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thittam AI | Government Benefits Made Simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&family=Material+Symbols+Outlined:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --ink: #102a43;
+      --text: #243447;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --surface: #f5f8fc;
+      --brand: #006d42;
+      --brand-dark: #003920;
+      --brand-soft: #e8f5ee;
+      --navy: #102a43;
+      --info-bg: #e9f1ff;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --bad: #b91c1c;
+      --bad-soft: #fee2e2;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.5;
+    }
+    h1, h2, h3 { font-family: "Poppins", "Inter", sans-serif; color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; cursor: pointer; border: none; background: none; }
+
+    .icon {
+      font-family: "Material Symbols Outlined";
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+      user-select: none;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 24px; border-radius: 8px;
+      font-weight: 600; font-size: 14px; letter-spacing: 0.1px;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--brand); color: var(--white); }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-outline { background: var(--white); color: var(--ink); border: 1px solid var(--ink); }
+    .btn-sm { padding: 6px 14px; font-size: 13px; }
+    .btn-ghost { color: var(--ink); }
+
+    /* Header */
+    header.site-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--brand-soft); color: var(--brand);
+      display: grid; place-items: center;
+    }
+    .brand-text strong { display: block; font-family: "Poppins"; font-size: 16px; color: var(--ink); }
+    .brand-text span { font-size: 12px; color: var(--muted); }
+    .primary-nav { display: flex; gap: 28px; }
+    .primary-nav a { font-size: 14px; font-weight: 600; color: var(--text); }
+    .primary-nav a:hover { color: var(--brand); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .lang {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 8px; color: var(--text); font-size: 13px; font-weight: 600;
+    }
+
+    /* Hero */
+    .hero { padding: 64px 0 65px; border-bottom: 1px solid var(--line); }
+    .hero-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center;
+    }
+    .hero-copy { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 16px; }
+    .hero-visual { grid-column: 7 / span 6; position: relative; }
+    .badge {
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 4px;
+      background: var(--brand-soft); color: var(--brand-dark);
+      padding: 4px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.2px;
+    }
+    .badge .icon { font-size: 14px; }
+    .hero h1 { font-size: 44px; line-height: 52px; letter-spacing: -0.5px; font-weight: 700; }
+    .hero-lead { font-size: 16px; line-height: 26px; max-width: 656px; }
+    .hero-sub { font-size: 14px; line-height: 22px; color: var(--muted); }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 8px; }
+
+    .hero-art {
+      aspect-ratio: 598 / 446.5;
+      border-radius: 16px; border: 1px solid var(--line); overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 30%, #cfeedd 0, transparent 45%),
+        linear-gradient(135deg, #e8f5ee 0%, #f5f8fc 55%, #e9f1ff 100%);
+      box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+      display: grid; place-items: center; color: var(--brand);
+    }
+    .hero-art .icon { font-size: 120px; opacity: .35; }
+    .float-card {
+      position: absolute; background: var(--white); border: 1px solid var(--line);
+      border-radius: 12px; box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+      display: flex; align-items: center; gap: 8px; padding: 16px;
+    }
+    .float-1 { left: 16px; bottom: -16px; padding: 17px; }
+    .float-2 { right: 16px; top: -16px; background: var(--navy); border-color: var(--navy); color: var(--white); }
+    .float-icon {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--brand-soft); color: var(--brand);
+      display: grid; place-items: center;
+    }
+    .float-text strong { display: block; font-size: 14px; color: var(--ink); }
+    .float-text span { font-size: 12px; color: var(--brand); font-weight: 600; }
+    .float-2 strong { color: var(--white); font-size: 14px; display: block; }
+    .float-2 span { color: var(--info-bg); font-size: 12px; font-weight: 600; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 24px; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 25px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .stat-top { display: flex; justify-content: space-between; align-items: center; }
+    .stat-num { font-family: "Poppins"; font-weight: 700; font-size: 34px; color: var(--ink); letter-spacing: -0.25px; line-height: 42px; }
+    .stat-card h3 { font-family: "Inter"; font-size: 16px; font-weight: 600; color: var(--text); }
+    .stat-card p { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.2px; }
+    .stat-card .icon { color: var(--brand); }
+
+    /* Section shared */
+    section { padding: 64px 0; }
+    .section-head { text-align: center; max-width: 760px; margin: 0 auto 40px; }
+    .section-head h2 { font-size: 36px; line-height: 44px; font-weight: 700; letter-spacing: -0.3px; }
+    .section-head p { margin-top: 12px; color: var(--muted); font-size: 16px; }
+    .eyebrow { font-size: 12px; font-weight: 700; color: var(--brand); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; display: block; }
+
+    /* Achievements */
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .feature {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 25px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--brand-soft); color: var(--brand);
+      display: grid; place-items: center;
+    }
+    .feature h3 { font-size: 18px; font-weight: 600; }
+    .feature p { font-size: 14px; color: var(--muted); }
+
+    /* How it works */
+    .how { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .step {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 25px;
+      display: flex; flex-direction: column; gap: 12px; position: relative;
+    }
+    .step-top { display: flex; justify-content: space-between; align-items: center; }
+    .step-num {
+      background: var(--brand-soft); color: var(--brand-dark); font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .step-top .icon { color: var(--brand); }
+    .step h3 { font-size: 18px; font-weight: 600; }
+    .step p { font-size: 14px; color: var(--muted); }
+
+    /* Citizen profile form */
+    .profile { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .profile-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 33px;
+      box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+    }
+    .profile-card h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
+    .profile-card > p { color: var(--muted); margin-top: 8px; max-width: 672px; }
+    form.profile-form { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 32px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .field input {
+      height: 40px; padding: 0 16px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font: inherit; font-size: 14px; color: var(--text); background: var(--white);
+    }
+    .field input:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: transparent; }
+    .form-foot {
+      grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .form-note { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+    .form-note .icon { color: var(--brand); }
+    .form-status { font-size: 14px; font-weight: 600; min-height: 20px; }
+    .form-status.ok { color: var(--brand); }
+    .form-status.err { color: var(--bad); }
+    .btn[disabled] { opacity: .6; cursor: not-allowed; transform: none; }
+
+    /* Scheme finder */
+    .finder-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+    .finder-head h2 { font-size: 36px; line-height: 44px; font-weight: 700; max-width: 704px; }
+    .finder-head p { color: var(--muted); margin-top: 8px; max-width: 622px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; max-width: 480px; justify-content: flex-end; }
+    .chip {
+      padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--white);
+      font-size: 13px; font-weight: 600; color: var(--text);
+    }
+    .chip.active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .scheme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .scheme {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 25px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .scheme-top { display: flex; justify-content: space-between; align-items: center; }
+    .tag { background: var(--brand-soft); color: var(--brand-dark); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+    .status { font-size: 12px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+    .status .icon { font-size: 16px; color: var(--brand); }
+    .scheme h3 { font-size: 18px; font-weight: 600; }
+    .scheme .ministry { font-size: 13px; color: var(--muted); }
+    .scheme .benefit { font-size: 14px; font-weight: 600; color: var(--ink); margin-top: 6px; }
+    .scheme .docs { font-size: 13px; color: var(--muted); }
+    .scheme .deadline { font-size: 12px; color: var(--muted); }
+    .scheme-actions { margin-top: auto; padding-top: 12px; display: flex; gap: 8px; }
+    .scheme-actions .btn { flex: 1; justify-content: center; }
+
+    /* Eligibility */
+    .elig { display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: start; }
+    .elig-form {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 25px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px;
+    }
+    .elig-form .wide { grid-column: 1 / -1; }
+    .elig-form .field input, .elig-form .field select {
+      height: 40px; padding: 0 14px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-size: 14px; background: var(--white); color: var(--text);
+    }
+    .elig-results { display: flex; flex-direction: column; gap: 16px; }
+    .result {
+      border-radius: 16px; padding: 25px; border: 1px solid var(--line); background: var(--white);
+    }
+    .result-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .result-head h3 { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .pill { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+    .result p { font-size: 14px; color: var(--muted); }
+    .result .next { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
+    .result.green { background: #f0faf4; border-color: #b7e4c9; }
+    .result.green .icon { color: var(--brand); }
+    .result.green .pill { background: var(--brand-soft); color: var(--brand-dark); }
+    .result.yellow { background: #fffbeb; border-color: #fde68a; }
+    .result.yellow .icon { color: var(--warn); }
+    .result.yellow .pill { background: var(--warn-soft); color: var(--warn); }
+    .result.red { background: #fef2f2; border-color: #fecaca; }
+    .result.red .icon { color: var(--bad); }
+    .result.red .pill { background: var(--bad-soft); color: var(--bad); }
+    .elig-note { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: flex-start; }
+
+    /* Comparison */
+    .compare-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+    .compare-head h2 { font-size: 36px; line-height: 44px; font-weight: 700; }
+    .compare-head p { color: var(--muted); margin-top: 8px; }
+    .table-wrap {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px; overflow: auto;
+      box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { text-align: left; padding: 12px 16px; font-size: 14px; border-bottom: 1px solid var(--line); }
+    th { background: var(--surface); font-family: "Poppins"; color: var(--ink); font-weight: 600; font-size: 13px; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-weight: 600; color: var(--ink); }
+
+    /* Tracking + wallet */
+    .tw { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 33px;
+    }
+    .panel h2 { font-size: 28px; line-height: 36px; font-weight: 700; }
+    .panel > p { color: var(--muted); margin-top: 8px; font-size: 14px; }
+    .track-form { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+    .track-form input {
+      flex: 1; min-width: 220px; height: 40px; padding: 0 16px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font: inherit; font-size: 14px;
+    }
+    .app-card {
+      margin-top: 20px; border: 1px solid var(--line); border-radius: 12px; padding: 25px; background: var(--surface);
+    }
+    .app-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .app-top h3 { font-size: 16px; font-weight: 600; }
+    .app-top .sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .app-top .pill { background: var(--info-bg); color: #1e40af; }
+    .progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 24px; }
+    .progress div { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .progress div::before {
+      content: ""; display: block; height: 8px; border-radius: 999px; background: #cbd5e1; margin-bottom: 8px;
+    }
+    .progress div.done { color: var(--brand-dark); }
+    .progress div.done::before { background: var(--brand); }
+    .progress div.current::before { background: #60a5fa; }
+
+    .wallet-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .wallet-head h2 { font-size: 28px; line-height: 36px; }
+    .wallet-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    .doc {
+      border: 1px solid var(--line); border-radius: 12px; padding: 17px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .doc strong { font-size: 14px; color: var(--ink); display: block; }
+    .doc span { font-size: 12px; color: var(--muted); }
+    .doc .icon { color: var(--brand); }
+
+    /* Chatbot */
+    .chat-wrap { max-width: 1024px; margin: 0 auto; }
+    .chat-wrap .section-head { margin-bottom: 32px; }
+    .chat {
+      border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--white);
+      box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+    }
+    .chat-head {
+      background: var(--surface); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line);
+    }
+    .chat-id { display: flex; align-items: center; gap: 12px; }
+    .chat-id strong { display: block; font-family: "Poppins"; color: var(--ink); font-size: 16px; }
+    .chat-id span { font-size: 12px; color: var(--muted); }
+    .chat-body { padding: 24px; min-height: 260px; display: flex; flex-direction: column; gap: 16px; }
+    .bubble { max-width: 520px; padding: 16px 17px; border-radius: 12px; font-size: 14px; line-height: 22px; }
+    .bubble.bot { background: var(--surface); border: 1px solid var(--line); color: var(--text); }
+    .bubble.user { background: var(--brand); color: var(--white); align-self: flex-end; }
+    .chat-suggest { padding: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; }
+    .chat-input {
+      display: flex; gap: 8px; padding: 16px; border-top: 1px solid var(--line); background: var(--surface);
+    }
+    .chat-input input {
+      flex: 1; height: 40px; padding: 0 16px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-size: 14px; background: var(--white);
+    }
+
+    /* Testimonials */
+    .quotes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .quote {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 25px;
+      display: flex; flex-direction: column; gap: 16px; border-left: 4px solid var(--brand);
+    }
+    .quote p { font-size: 14px; color: var(--text); font-style: italic; }
+    .quote footer { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 16px; }
+
+    /* FAQ */
+    .faq { max-width: 896px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+    summary::-webkit-details-marker { display: none; }
+    summary .icon { color: var(--brand); transition: transform .2s; }
+    details[open] summary .icon { transform: rotate(180deg); }
+    details p { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+    /* Final CTA */
+    .cta {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+      color: var(--white); padding: 64px 0; text-align: center;
+    }
+    .cta h2 { color: var(--white); font-size: 36px; line-height: 44px; font-weight: 700; }
+    .cta p { color: #d1fae5; margin: 12px auto 0; max-width: 656px; }
+    .cta .hero-ctas { justify-content: center; margin-top: 24px; }
+    .cta .btn-outline { border-color: var(--white); color: var(--white); background: transparent; }
+
+    /* Footer */
+    footer.site-footer { background: var(--navy); color: #cbd5e1; padding: 33px 0 0; }
+    .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+    .foot-grid h3 { color: var(--white); font-family: "Poppins"; font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+    .foot-grid p { font-size: 14px; max-width: 448px; }
+    .foot-grid a { display: block; font-size: 14px; padding: 4px 0; color: #cbd5e1; }
+    .foot-grid a:hover { color: var(--white); }
+    .foot-bottom {
+      margin-top: 33px; border-top: 1px solid #334155; padding: 16px 0; font-size: 12px; color: #94a3b8;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+
+    /* Floating chatbot launcher */
+    .launcher {
+      position: fixed; right: 24px; bottom: 24px; width: 56px; height: 56px; border-radius: 50%;
+      background: var(--brand); color: var(--white); display: grid; place-items: center;
+      box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a; z-index: 60;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .primary-nav { display: none; }
+      .hero-copy, .hero-visual { grid-column: 1 / -1; }
+      .stats, .steps, .quotes { grid-template-columns: repeat(2, 1fr); }
+      .feature-grid, .scheme-grid { grid-template-columns: repeat(2, 1fr); }
+      .elig, .tw { grid-template-columns: 1fr; }
+      form.profile-form { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 32px; line-height: 40px; }
+      .section-head h2, .finder-head h2, .compare-head h2, .cta h2 { font-size: 28px; line-height: 36px; }
+      .stats, .steps, .quotes, .feature-grid, .scheme-grid, .wallet-list, .progress { grid-template-columns: 1fr; }
+      form.profile-form, .elig-form { grid-template-columns: 1fr; }
+      .foot-grid { grid-template-columns: 1fr; }
+      .chips { justify-content: flex-start; }
+      .nav-actions .btn-ghost { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Header / Sticky Navigation -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark"><span class="icon">account_balance</span></span>
+        <span class="brand-text"><strong>Thittam AI</strong><span>Government Schemes</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#top">Home</a>
+        <a href="#schemes">Explore Schemes</a>
+        <a href="#eligibility">Eligibility Checker</a>
+        <a href="#compare">Scheme Comparison</a>
+        <a href="#tracking">Track Application</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang"><span class="icon" style="font-size:18px">translate</span>EN</div>
+        <a href="#profile" class="btn btn-ghost btn-sm">Sign In</a>
+        <a href="#profile" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 2. Hero Section -->
+    <section class="hero" style="padding-top:64px;">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge"><span class="icon">verified_user</span>KKH-26 • AI-Powered Governance Prototype (Demo)</span>
+          <h1>Government Benefits Made Simple. Opportunities Made Accessible.</h1>
+          <p class="hero-lead">Discover the right government schemes, check your eligibility, and access benefits without confusion. Our AI-powered platform connects citizens with government welfare schemes through intelligent recommendations and simplified applications.</p>
+          <p class="hero-sub">From discovering schemes to receiving benefits — everything you need in one trusted digital platform.</p>
+          <div class="hero-ctas">
+            <a href="#schemes" class="btn btn-primary"><span class="icon" style="font-size:18px">search</span>Find My Schemes</a>
+            <a href="#eligibility" class="btn btn-outline"><span class="icon" style="font-size:18px">fact_check</span>Check My Eligibility</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-art" role="img" aria-label="Citizens accessing digital government scheme services and AI eligibility tools">
+            <span class="icon">groups</span>
+          </div>
+          <div class="float-card float-1">
+            <div class="float-icon"><span class="icon" style="font-size:24px">auto_awesome</span></div>
+            <div class="float-text">
+              <strong>AI Scheme Match</strong>
+              <span>94% Profile Fit (Demo)</span>
+            </div>
+          </div>
+          <div class="float-card float-2">
+            <span class="icon" style="color:#fff">translate</span>
+            <div class="float-text">
+              <strong>Multilingual AI</strong>
+              <span>EN • தமிழ் • हिन्दी</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics (4 cards) -->
+      <div class="container">
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-num">500+</span><span class="icon">library_books</span></div>
+            <h3>Government Schemes</h3>
+            <p>Demonstration Dataset</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-num">10,000+</span><span class="icon">groups</span></div>
+            <h3>Beneficiary Records</h3>
+            <p>Sample Demo Records</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-num">25+</span><span class="icon">domain</span></div>
+            <h3>Departments</h3>
+            <p>Demo Coverage</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-num">38</span><span class="icon">location_on</span></div>
+            <h3>Districts Covered</h3>
+            <p>Tamil Nadu Demo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Achievement / Features Section -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why it works</span>
+          <h2>Every Scheme. Every Step. One Platform.</h2>
+          <p>Built to take the confusion out of government welfare, from the first search to the final benefit.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon"><span class="icon">hub</span></div>
+            <h3>Unified Scheme Discovery</h3>
+            <p>Discover multiple central and state government schemes through one structured platform.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><span class="icon">auto_awesome</span></div>
+            <h3>AI-Powered Recommendations</h3>
+            <p>Identify suitable schemes tailored to age, income, occupation, and district profile.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><span class="icon">rule</span></div>
+            <h3>Simplified Eligibility Checks</h3>
+            <p>Verify scheme requirements and missing criteria before spending time on paperwork.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><span class="icon">checklist</span></div>
+            <h3>Clear Procedure Guidance</h3>
+            <p>Reduce confusion in government application procedures with step-by-step document checklists.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><span class="icon">travel_explore</span></div>
+            <h3>Transparent Tracking</h3>
+            <p>Improve visibility in application tracking from submission through officer review.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><span class="icon">monitoring</span></div>
+            <h3>Policy &amp; Budget Insights</h3>
+            <p>Help policymakers analyze beneficiary coverage, district gaps, and budget utilization.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works -->
+    <section class="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How it works</span>
+          <h2>From Profile to Benefit in Four Steps</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-top"><span class="step-num">STEP 1</span><span class="icon">person_add</span></div>
+            <h3>Create Your Profile</h3>
+            <p>Enter basic information such as age, income, occupation, district, and category.</p>
+          </div>
+          <div class="step">
+            <div class="step-top"><span class="step-num">STEP 2</span><span class="icon">manage_search</span></div>
+            <h3>Discover Suitable Schemes</h3>
+            <p>AI analyzes your information and recommends relevant government schemes.</p>
+          </div>
+          <div class="step">
+            <div class="step-top"><span class="step-num">STEP 3</span><span class="icon">verified</span></div>
+            <h3>Check Your Eligibility</h3>
+            <p>Understand scheme eligibility requirements and required documents.</p>
+          </div>
+          <div class="step">
+            <div class="step-top"><span class="step-num">STEP 4</span><span class="icon">timeline</span></div>
+            <h3>Track Your Application</h3>
+            <p>Follow application progress and view status updates in one place.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Citizen Information Section: Profile Form (3 fields only) -->
+    <section id="profile">
+      <div class="container">
+        <div class="profile">
+          <div class="profile-card">
+            <h2>Find Government Schemes Designed for You.</h2>
+            <p>Share a few details about yourself, and our AI system will help identify government schemes that match your profile.</p>
+
+            <form class="profile-form" id="profileForm" novalidate>
+              <div class="field">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" placeholder="Ananya Krishnan" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required />
+              </div>
+
+              <div class="form-foot">
+                <div class="form-note"><span class="icon">lock</span>Your details are used only for demo purposes.</div>
+                <button class="btn btn-primary" type="submit" id="submitBtn"><span class="icon" style="font-size:18px">send</span>Find My Schemes</button>
+              </div>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite" style="grid-column:1/-1;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AI Scheme Finder -->
+    <section id="schemes" style="padding-top:0;">
+      <div class="container">
+        <div class="finder-head">
+          <div>
+            <h2>Discover the Right Government Schemes with AI.</h2>
+            <p>Browse demo schemes filtered by category and see what each one offers, the documents you need and when to apply.</p>
+          </div>
+          <div class="chips" role="group" aria-label="Filter schemes by category">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="Agriculture">Agriculture</button>
+            <button class="chip" data-filter="Health">Health</button>
+            <button class="chip" data-filter="Women">Women</button>
+            <button class="chip" data-filter="Education">Education</button>
+            <button class="chip" data-filter="Business">Business</button>
+          </div>
+        </div>
+
+        <div class="scheme-grid" id="schemeGrid">
+          <article class="scheme" data-cat="Agriculture">
+            <div class="scheme-top"><span class="tag">Agriculture</span><span class="status"><span class="icon">check_circle</span>Active</span></div>
+            <h3>PM-KISAN Samman Nidhi</h3>
+            <div class="ministry">Ministry of Agriculture</div>
+            <div class="benefit">Benefit: ₹6,000/year direct transfer</div>
+            <div class="docs">Docs: Aadhaar, Land Patta, Bank Passbook</div>
+            <div class="deadline">Deadline: Open Year-Round</div>
+            <div class="scheme-actions"><button class="btn btn-outline btn-sm">View Details</button><button class="btn btn-primary btn-sm">Apply Now</button></div>
+          </article>
+          <article class="scheme" data-cat="Health">
+            <div class="scheme-top"><span class="tag">Health</span><span class="status"><span class="icon">check_circle</span>Active</span></div>
+            <h3>Ayushman Bharat PM-JAY</h3>
+            <div class="ministry">National Health Authority</div>
+            <div class="benefit">Benefit: ₹5,00,000/year health cover</div>
+            <div class="docs">Docs: Aadhaar, Ration Card, Income Cert</div>
+            <div class="deadline">Deadline: Rolling Enrollment</div>
+            <div class="scheme-actions"><button class="btn btn-outline btn-sm">View Details</button><button class="btn btn-primary btn-sm">Apply Now</button></div>
+          </article>
+          <article class="scheme" data-cat="Women">
+            <div class="scheme-top"><span class="tag">Women</span><span class="status"><span class="icon">check_circle</span>Active</span></div>
+            <h3>Kalaignar Magalir Urimai (TN Demo)</h3>
+            <div class="ministry">TN Social Welfare Dept.</div>
+            <div class="benefit">Benefit: ₹1,000/month assistance</div>
+            <div class="docs">Docs: Aadhaar, Family Card, Bank Passbook</div>
+            <div class="deadline">Deadline: 31 Mar 2027</div>
+            <div class="scheme-actions"><button class="btn btn-outline btn-sm">View Details</button><button class="btn btn-primary btn-sm">Apply Now</button></div>
+          </article>
+          <article class="scheme" data-cat="Education">
+            <div class="scheme-top"><span class="tag">Education</span><span class="status"><span class="icon">check_circle</span>Open</span></div>
+            <h3>Post-Matric Scholarship</h3>
+            <div class="ministry">Higher Education Dept.</div>
+            <div class="benefit">Benefit: Up to ₹25,000/year tuition grant</div>
+            <div class="docs">Docs: Bonafide, Income &amp; Community Cert</div>
+            <div class="deadline">Deadline: 28 Feb 2027</div>
+            <div class="scheme-actions"><button class="btn btn-outline btn-sm">View Details</button><button class="btn btn-primary btn-sm">Apply Now</button></div>
+          </article>
+          <article class="scheme" data-cat="Business">
+            <div class="scheme-top"><span class="tag">Business</span><span class="status"><span class="icon">check_circle</span>Active</span></div>
+            <h3>PM Mudra Yojana (Shishu)</h3>
+            <div class="ministry">Ministry of Finance</div>
+            <div class="benefit">Benefit: Collateral-free loan up to ₹50,000</div>
+            <div class="docs">Docs: Aadhaar, Business Plan, Bank KYC</div>
+            <div class="deadline">Deadline: Open Year-Round</div>
+            <div class="scheme-actions"><button class="btn btn-outline btn-sm">View Details</button><button class="btn btn-primary btn-sm">Apply Now</button></div>
+          </article>
+          <article class="scheme" data-cat="Women">
+            <div class="scheme-top"><span class="tag">Women</span><span class="status"><span class="icon">check_circle</span>Rolling</span></div>
+            <h3>Pudhumai Penn Scheme (TN Demo)</h3>
+            <div class="ministry">TN Social Welfare Dept.</div>
+            <div class="benefit">Benefit: ₹1,000/month for girl students</div>
+            <div class="docs">Docs: School Study Cert, Aadhaar, Bank</div>
+            <div class="deadline">Deadline: Rolling</div>
+            <div class="scheme-actions"><button class="btn btn-outline btn-sm">View Details</button><button class="btn btn-primary btn-sm">Apply Now</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Eligibility Checker -->
+    <section id="eligibility" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+      <div class="container">
+        <div class="section-head" style="text-align:left;margin-left:0;">
+          <h2>Know Your Eligibility Before You Apply.</h2>
+          <p>Check whether you qualify for government welfare schemes using a simple and intelligent eligibility checker.</p>
+        </div>
+        <div class="elig">
+          <div class="elig-form">
+            <div class="field"><label for="eAge">Age</label><input id="eAge" type="number" value="28" /></div>
+            <div class="field"><label for="eIncome">Annual Income (₹)</label><input id="eIncome" type="number" value="150000" /></div>
+            <div class="field"><label for="eState">State</label><input id="eState" type="text" value="Tamil Nadu" /></div>
+            <div class="field"><label for="eDistrict">District</label><input id="eDistrict" type="text" value="Madurai" /></div>
+            <div class="field"><label for="eCat">Social Category</label><input id="eCat" type="text" value="BC / OBC" /></div>
+            <div class="field"><label for="eOcc">Occupation</label><input id="eOcc" type="text" value="Farmer" /></div>
+            <div class="field wide"><label for="eFam">Family Details</label><input id="eFam" type="text" value="4 members, rural household" /></div>
+            <button class="btn btn-primary wide" style="justify-content:center;" id="checkBtn" type="button"><span class="icon" style="font-size:18px">fact_check</span>Check Eligibility</button>
+          </div>
+
+          <div class="elig-results">
+            <article class="result green">
+              <div class="result-head"><h3><span class="icon">check_circle</span>Eligible</h3><span class="pill">Match</span></div>
+              <p>Household income (₹1,50,000) and rural household criteria align with SECC/state health coverage thresholds.</p>
+              <p style="margin-top:8px;"><strong>Matching Criteria:</strong> Income &lt; ₹2.5L, Tamil Nadu resident</p>
+              <p><strong>Required Docs:</strong> Aadhaar Card, Ration Card</p>
+            </article>
+            <article class="result yellow">
+              <div class="result-head"><h3><span class="icon">warning</span>Additional Information Required</h3><span class="pill">Pending</span></div>
+              <p>Missing landholding patta/chitta verification. Please confirm cultivable land ownership under 2 hectares.</p>
+              <p class="next">Next Step: Upload Land Record &amp; Bank Passbook in Document Wallet.</p>
+            </article>
+            <article class="result red">
+              <div class="result-head"><h3><span class="icon">cancel</span>Not Eligible</h3><span class="pill">Not matched</span></div>
+              <p>Requires active enrollment in a recognized higher education institution; current occupation is listed as Farmer.</p>
+            </article>
+            <div class="elig-note"><span class="icon" style="font-size:16px">info</span>Results are a demonstration and do not guarantee approval.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Scheme Comparison -->
+    <section id="compare">
+      <div class="container">
+        <div class="compare-head">
+          <div>
+            <h2>Compare Schemes Side by Side</h2>
+            <p>See benefits, eligibility and documents for each scheme at a glance.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" type="button"><span class="icon" style="font-size:18px">download</span>Export</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Scheme</th><th>Benefit</th><th>Required Documents</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>PM-KISAN Samman Nidhi</td><td>₹6,000/year direct transfer</td><td>Aadhaar, Land Patta, Bank Passbook</td></tr>
+              <tr><td>Ayushman Bharat PM-JAY</td><td>₹5,00,000/year health cover</td><td>Aadhaar, Ration Card, Income Cert</td></tr>
+              <tr><td>Kalaignar Magalir Urimai</td><td>₹1,000/month assistance</td><td>Aadhaar, Family Card, Bank Passbook</td></tr>
+              <tr><td>Post-Matric Scholarship</td><td>Up to ₹25,000/year tuition grant</td><td>Bonafide, Income &amp; Community Cert</td></tr>
+              <tr><td>PM Mudra Yojana (Shishu)</td><td>Collateral-free loan up to ₹50,000</td><td>Aadhaar, Business Plan, Bank KYC</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Application Tracking + Document Wallet -->
+    <section id="tracking" style="padding-top:0;">
+      <div class="container tw">
+        <div class="panel">
+          <h2>Every Application. Every Update. One Place.</h2>
+          <p>Stay informed about your government scheme applications with transparent tracking (Demo).</p>
+          <form class="track-form" onsubmit="event.preventDefault();">
+            <input type="text" value="THM-2026-8492" aria-label="Application ID" />
+            <button class="btn btn-primary" type="submit"><span class="icon" style="font-size:18px">travel_explore</span>Track Application</button>
+          </form>
+          <div class="app-card">
+            <div class="app-top">
+              <div>
+                <h3>Kalaignar Magalir Urimai (TN Demo)</h3>
+                <div class="sub">Application ID: THM-2026-8492</div>
+              </div>
+              <span class="pill">Officer Review</span>
+            </div>
+            <div class="progress">
+              <div class="done">1. Submitted</div>
+              <div class="done">2. Docs Verified</div>
+              <div class="current">3. Officer Review</div>
+              <div>4. Final Decision</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="wallet-head">
+            <div>
+              <h2>Document Wallet</h2>
+              <p style="margin-top:8px;font-size:14px;color:var(--muted);">Store and reuse the documents your applications need.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" type="button"><span class="icon" style="font-size:16px">upload</span>Upload</button>
+          </div>
+          <div class="wallet-list">
+            <div class="doc"><div><strong>Aadhaar Card</strong><span>Verified</span></div><span class="icon">description</span></div>
+            <div class="doc"><div><strong>Ration Card</strong><span>Verified</span></div><span class="icon">description</span></div>
+            <div class="doc"><div><strong>Bank Passbook</strong><span>Uploaded</span></div><span class="icon">description</span></div>
+            <div class="doc"><div><strong>Land Record</strong><span>Pending</span></div><span class="icon">description</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. AI Chatbot (SchemeAssist AI) -->
+    <section id="chat" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+      <div class="container chat-wrap">
+        <div class="section-head">
+          <h2>Ask SchemeAssist AI</h2>
+          <p>Get answers about schemes, eligibility and documents in English, தமிழ் or हिन्दी.</p>
+        </div>
+        <div class="chat">
+          <div class="chat-head">
+            <div class="chat-id">
+              <span class="brand-mark"><span class="icon">smart_toy</span></span>
+              <div><strong>SchemeAssist AI</strong><span>Online • Demo</span></div>
+            </div>
+            <span class="pill" style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--brand-soft);color:var(--brand-dark);">Multilingual</span>
+          </div>
+          <div class="chat-body" id="chatBody">
+            <div class="bubble bot">Hi! I'm SchemeAssist. Tell me a little about yourself and I'll suggest schemes that may fit.</div>
+          </div>
+          <div class="chat-suggest">
+            <button class="chip" data-q="Which schemes can a farmer apply for?">Schemes for farmers</button>
+            <button class="chip" data-q="What documents do I need for PM-KISAN?">Documents for PM-KISAN</button>
+            <button class="chip" data-q="How do I check my eligibility?">Check eligibility</button>
+          </div>
+          <form class="chat-input" id="chatForm">
+            <input id="chatInput" type="text" placeholder="Ask SchemeAssist AI..." aria-label="Ask SchemeAssist AI" />
+            <button class="btn btn-primary" type="submit"><span class="icon" style="font-size:18px">send</span>Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Testimonials -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Illustrative Sample Testimonials</h2>
+          <p>Sample voices from demo personas. Not real user feedback.</p>
+        </div>
+        <div class="quotes">
+          <blockquote class="quote">
+            <p>"Finding suitable government schemes becomes much easier when everything is available in one place."</p>
+            <footer>Sample Citizen Persona • Madurai</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>"The eligibility checker helps citizens understand scheme requirements before applying."</p>
+            <footer>Sample Student Persona • Chennai</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>"Application tracking provides better visibility into the progress of applications."</p>
+            <footer>Sample Farmer Persona • Thanjavur</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>"The platform makes government scheme information easier to understand."</p>
+            <footer>Sample Entrepreneur • Coimbatore</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FAQ -->
+    <section id="faq" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>What is Thittam AI?<span class="icon">expand_more</span></summary>
+            <p>It is an AI-powered government schemes discovery and decision support platform that connects citizens with suitable government welfare schemes.</p>
+          </details>
+          <details>
+            <summary>Is this a live government service?<span class="icon">expand_more</span></summary>
+            <p>No. This is a demonstration prototype built with sample data. Always confirm scheme details on official government portals.</p>
+          </details>
+          <details>
+            <summary>Is my information stored?<span class="icon">expand_more</span></summary>
+            <p>Details submitted through the profile form are saved to the demo spreadsheet configured for this prototype.</p>
+          </details>
+          <details>
+            <summary>Which languages are supported?<span class="icon">expand_more</span></summary>
+            <p>The demo supports English, Tamil and Hindi.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Final CTA -->
+    <section class="cta">
+      <div class="container">
+        <h2>Your Government Benefits Journey Starts Here.</h2>
+        <p>Create your profile in minutes and discover the schemes you may qualify for.</p>
+        <div class="hero-ctas">
+          <a href="#profile" class="btn btn-primary" style="background:var(--white);color:var(--brand-dark);"><span class="icon" style="font-size:18px">person_add</span>Create Your Profile</a>
+          <a href="#schemes" class="btn btn-outline"><span class="icon" style="font-size:18px">explore</span>Explore Schemes</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 14. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h3>Thittam AI</h3>
+          <p>Have questions? Our platform is designed to help you access government scheme information more easily.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <a href="#top">Home</a>
+          <a href="#schemes">Explore Schemes</a>
+          <a href="#eligibility">Eligibility Checker</a>
+          <a href="#compare">Scheme Comparison</a>
+        </div>
+        <div>
+          <h3>Platform Users</h3>
+          <a href="#profile">Citizen Portal</a>
+          <a href="#tracking">Officer Portal</a>
+          <a href="#tracking">Administrator &amp; Policy Portal</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Thittam AI. All rights reserved.</span>
+        <span>Demonstration prototype • Sample data only</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#chat" class="launcher" aria-label="Open SchemeAssist AI chatbot"><span class="icon">chat</span></a>
+
+  <script>
+    // ---- Scheme filter ----
+    document.querySelectorAll('#schemes .chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.querySelectorAll('#schemes .chip').forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        var f = chip.getAttribute('data-filter');
+        document.querySelectorAll('#schemeGrid .scheme').forEach(function (card) {
+          card.style.display = (f === 'all' || card.getAttribute('data-cat') === f) ? '' : 'none';
+        });
+      });
+    });
+
+    // ---- Eligibility demo ----
+    document.getElementById('checkBtn').addEventListener('click', function () {
+      var age = Number(document.getElementById('eAge').value);
+      var income = Number(document.getElementById('eIncome').value);
+      var ok = age >= 18 && income < 250000;
+      alert(ok ? 'Demo result: you may be eligible. See the cards above.' : 'Demo result: please review the criteria above.');
+    });
+
+    // ---- Chatbot demo ----
+    var chatBody = document.getElementById('chatBody');
+    function addBubble(text, who) {
+      var d = document.createElement('div');
+      d.className = 'bubble ' + who;
+      d.textContent = text;
+      chatBody.appendChild(d);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+    function botReply(q) {
+      var s = q.toLowerCase();
+      var a = 'Thanks for your question. This is a demo, so please check the official portal for final details.';
+      if (s.indexOf('farmer') !== -1) a = 'For farmers, PM-KISAN offers ₹6,000/year. Try the Eligibility Checker to see if you qualify.';
+      else if (s.indexOf('document') !== -1) a = 'PM-KISAN usually needs Aadhaar, Land Patta and a Bank Passbook.';
+      else if (s.indexOf('eligib') !== -1) a = 'Enter your age, income, state, district and category in the Eligibility Checker to get a quick result.';
+      setTimeout(function () { addBubble(a, 'bot'); }, 400);
+    }
+    document.querySelectorAll('.chat-suggest .chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var q = chip.getAttribute('data-q');
+        addBubble(q, 'user');
+        botReply(q);
+      });
+    });
+    document.getElementById('chatForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('chatInput');
+      var q = input.value.trim();
+      if (!q) return;
+      addBubble(q, 'user');
+      input.value = '';
+      botReply(q);
+    });
+
+    // ---- Citizen profile form -> Google Sheets (Apps Script) ----
+    var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5xttsAcRdw6DqzEG8Eu_5KP_oW0fH9KisSfyg-SgJEy33NkbOWfbGMtKAa9PO-GB-/exec";
+
+    var form = document.getElementById('profileForm');
+    var statusEl = document.getElementById('formStatus');
+    var submitBtn = document.getElementById('submitBtn');
+
+    function showSuccess() {
+      statusEl.className = 'form-status ok';
+      statusEl.textContent = 'Thank you! Your details have been saved.';
+      form.reset();
+      submitBtn.disabled = false;
+    }
+    function showError() {
+      statusEl.className = 'form-status err';
+      statusEl.textContent = 'Something went wrong. Please try again.';
+      submitBtn.disabled = false;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+
+      if (!name || !email || !phone) {
+        statusEl.className = 'form-status err';
+        statusEl.textContent = 'Please fill in name, email and phone.';
+        return;
+      }
+
+      statusEl.className = 'form-status';
+      statusEl.textContent = 'Submitting...';
+      submitBtn.disabled = true;
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({name, email, phone});
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+  </script>
+</body>
+</html>
